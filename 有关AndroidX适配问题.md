@@ -1,6 +1,6 @@
 # 问题阐述
 
-Android代码通常使用 android.support 库来确保向后兼容性。这些android.support 库已弃用，并替换为 AndroidX。AndroidX具有与旧库相同的功能和一些附加功能，但不幸的是，这两组库是不兼容的。
+Android代码通常使用 `android.support` 库来确保向后兼容性。这些`android.support` 库已弃用，并替换为 <code>AndroidX</code>。AndroidX具有与旧库相同的功能和一些附加功能，但不幸的是，这两组库是不兼容的。
 
 尝试构建依赖于两组库的APK时，Gradle崩溃。类似如下错误：
 
