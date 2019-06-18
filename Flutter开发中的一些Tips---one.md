@@ -380,7 +380,7 @@ class _TestState extends State<Test> with AutomaticKeepAliveClientMixin{
 
 我偏好使用第二种，只要做好修改的相关记录就行，算是一劳永逸。
 
-详见[AndroidX适配问题]()
+详见[AndroidX适配问题](https://github.com/shichunlei/flutter_app/wiki/%E6%9C%89%E5%85%B3AndroidX%E9%80%82%E9%85%8D%E9%97%AE%E9%A2%98)
 
 ## 10.Flutter Android 打包
 打包本身流程没有问题，配置好签名文件，执行flutter build apk命令。但是发现打包后没有将插件中的AndroidManifest.xml文件合并。比如我有使用image_picker插件，它的AndroidManifest.xml文件如下：
