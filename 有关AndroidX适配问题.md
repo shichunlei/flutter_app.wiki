@@ -5,7 +5,7 @@ Android代码通常使用 android.support 库来确保向后兼容性。这些an
 尝试构建依赖于两组库的APK时，Gradle崩溃。类似如下错误：
 
 
-`
+```dart
 FAILURE: Build failed with an exception.
 
 * What went wrong:
@@ -70,7 +70,7 @@ The Gradle failure may have been because of AndroidX incompatibilities in this F
 See https://goo.gl/CP92wY for more information on the problem and how to fix it.
 *******************************************************************************************
 Finished with error: Gradle task assembleDebug failed with exit code 1
-`
+```
 
 
 Gradle的错误消息各不相同。有时消息直接提到“package androidx”或“package android.support”。但是，Gradle错误消息通常不明显，而是出现“AAPT”，“AAPT2”，或者提到“解析资源”失败。但其实就是AndroidX兼容性问题。下面就来解决一下该问题。
@@ -97,10 +97,10 @@ Gradle的错误消息各不相同。有时消息直接提到“package androidx�
 使用Android Studio 3.2及更高版本，您可以通过从菜单栏中选择Refactor> Migrate to AndroidX，快速迁移现有项目以使用AndroidX 。
 如果您有任何尚未迁移到AndroidX名称空间的Maven依赖项，那么当您true在 gradle.properties文件中设置以下两个标志时，Android Studio构建系统也会为您迁移这些依赖项：
 
-`
+```java
 android.useAndroidX=true
 android.enableJetifier=true
-`
+```
 
 要迁移不使用任何需要转换的依赖项的第三方库的现有项目，可以将android.useAndroidX标志设置为 true，将android.enableJetifier标志设置为false。
 
@@ -110,32 +110,32 @@ android.enableJetifier=true
 在android/gradle/wrapper/gradle-wrapper.properties更改以distributionUrl这样开头的行：
 至少是4.10.2
 
-`
+```java
 distributionUrl=https\://services.gradle.org/distributions/gradle-4.10.2-all.zip
-`
+```
 
 在android/build.gradle，替换：
 
-`
+```java
 dependencies {
     classpath 'com.android.tools.build:gradle:3.2.1'
 }
-`
+```
 
 替换为
 
-`
+```java
 dependencies {
     classpath 'com.android.tools.build:gradle:3.3.0'
 }
-`
+```
 
 在android/gradle.properties，附加
 
-`
+```java
 android.enableJetifier=true
 android.useAndroidX=true
-`
+```
 
 在android/app/build.gradle：
 
@@ -145,25 +145,29 @@ android.useAndroidX=true
 
 在 android/app/build.gradle
 
-`testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"`
+```java
+testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
+```
 
 改为
 
-`testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"`
+```java
+testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+```
 
 最后，在dependencies 块中，替换
 
-`
+```java
 androidTestImplementation 'com.android.support.test:runner:1.0.2'
 androidTestImplementation 'com.android.support.test.espresso:espresso-core:3.0.2'
-`
+```
 
 改为
 
-`
+```java
 androidTestImplementation 'androidx.test:runner:1.1.1'
 androidTestImplementation 'androidx.test.espresso:espresso-core:3.1.1'
-`
+```
 
 ## 避免使用AndroidX
 如果您希望或需要避免迁移到AndroidX，您需要将插件依赖项固定在pubspec.yaml迁移之前的最后一个主要版本中。
