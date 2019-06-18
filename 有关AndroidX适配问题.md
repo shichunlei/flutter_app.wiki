@@ -5,7 +5,7 @@ Android代码通常使用 android.support 库来确保向后兼容性。这些an
 尝试构建依赖于两组库的APK时，Gradle崩溃。类似如下错误：
 
 
-```dart
+```java
 FAILURE: Build failed with an exception.
 
 * What went wrong:
