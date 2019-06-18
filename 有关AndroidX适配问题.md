@@ -214,5 +214,7 @@ androidTestImplementation 'androidx.test.espresso:espresso-core:3.1.1'
 ## 对于插件维护者：将Flutter插件迁移到AndroidX
 将Flutter插件迁移到AndroidX的过程基本上与 迁移Flutter应用程序相同，但还有一些其他问题和一些细微的变化。
 
+`
 确保为此更改增加插件的主要版本，并在插件的更改日志中清楚地记录它。这种重大变化需要手动迁移以便用户修复。Pub会根据插件是1.0.0之前还是之后的情况对数字进行不同的处理。第一个数字是1.0.0或更高版本的插件的主要版本。对于1.0.0以下的插件，中间数字被认为是主要版本。
 插件代码可以使用Android Studio以与Flutter应用程序代码相同的方式自动迁移。将plugin_root/example应用程序导入IDE，就像它是一个常规的Flutter应用程序一样。Android Studio还可以导入和解析插件的Android代码。
+`
