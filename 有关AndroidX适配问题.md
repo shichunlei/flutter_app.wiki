@@ -202,6 +202,9 @@ androidTestImplementation 'androidx.test.espresso:espresso-core:3.1.1'
 * url_launcher：4.1.0 + 1
 * video_player：0.9.0
 * webview_flutter：0.2.0
+* flutter_webview_plugin: 0.3.2
+* multi_image_picker: 2.4.11
+
 请注意，这不是使用AndroidX的所有Flutter插件的详尽列表，并且您的应用中的AndroidX依赖项可能来自除此之外的其他插件。
 
 ## 对于插件维护者：将Flutter插件迁移到AndroidX
