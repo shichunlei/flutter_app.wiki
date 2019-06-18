@@ -299,10 +299,128 @@ class UsNumberTextInputFormatter extends TextInputFormatter {
 ## 7.InkWell
 InkWell有的叫溅墨效果，有的叫水波纹效果。使用场景是给一些无点击事件的部件添加点击事件时使用（也支持长按、双击等事件），同时你也可以去修改它的颜色和形状。
 
+```dart
+InkWell(
+  borderRadius: BorderRadius.circular(8.0), // 圆角
+  splashColor: Colors.transparent, // 溅墨色（波纹色）
+  highlightColor: Colors.transparent, // 点击时的背景色（高亮色）
+  onTap: () {},// 点击事件
+  child: Container(),
+);
+
+```
+
+不过有时你会发现并不是包一层InkWell就一定会有溅墨效果。主要原因是溅墨效果是在一个背景效果，并不是覆盖的前景效果。所以InkWell中的child一旦有设置背景图或背景色，那么就会遮住这个溅墨效果。如果你需要这个溅墨效果，有两种方式实现。
+
+1. 包一层 Material，将背景色设置在 Material中的color里。
+
+```dart
+Material(
+  color: Colors.white,
+  child: InkWell(),
+)
+```
 
 
+2. 使用Stack布局，将InkWell放置在上层。这种适用于给图片添加点击效果，比如Banner图的点击。
+
+```dart
+		Stack(
+            children: <Widget>[
+              Positioned.fill(
+                child: Image(),
+              ),
+              Positioned.fill(
+                child: Material(
+                  color: Colors.transparent,
+                  child: InkWell(
+                    splashColor: Color(0X40FFFFFF),
+                    highlightColor: Colors.transparent,
+                    onTap: () {},
+                  ),
+                ),
+              )
+            ],
+          )
+```
+
+## 8.保持页面状态
+比如点击导航栏来回切换页面，默认情况下会丢失原页面状态，也就是每次切换都会重新初始化页面。这种情况解决方法就是PageView与BottomNavigationBar结合使用，同时子页面State中继承AutomaticKeepAliveClientMixin并重写wantKeepAlive为true。代码大致如下：
+
+```dart
+class _TestState extends State<Test> with AutomaticKeepAliveClientMixin{
+
+  @override
+  Widget build(BuildContext context) {
+    super.build(context);
+    return Container();
+  }
+
+  @override
+  bool get wantKeepAlive => true;
+}
+```
+
+## 9.依赖版本问题
+
+首先这里建议凡是Flutter的插件在填写版本号时不要使用^符号。
+
+![](https://user-gold-cdn.xitu.io/2019/6/12/16b4bd84a09cbe67?imageView2/0/w/1280/h/960/format/webp/ignore-error/1)
+
+^符号意味着你可以使用此插件的最新版本（大于等于当前版本）。这会导致什么问题呢？可能你前一天代码还能跑起来，今天就编译出错了。因为这些插件中包括Android、IOS的所用依赖环境配置，常见的就是新版本使用了AndroidX的依赖，但是还有些插件并没有使用AndroidX，导致了两者的冲突。
+我之前在看flutter-go的代码时，就是因为webview的插件突然升级了，导致了安装失败。具体问题可以看这里。所以在代码稳定的情况下不建议使用^符号。
+发生了这种问题，有以下几个解决方法：
 
 
+1. 使用非AndroidX的版本插件。（优点就是见效快。缺点就是此插件后续的更新无法使用）
 
 
+2. 手动修改插件的冲突，因为Flutter插件的代码是可以直接修改的，所以你可以手动修改掉这些冲突，统一插件的版本（优点就是可以使用最新的版本。缺点就是这种方法首先麻烦，其次不利于团队开发使用）
 
+
+我偏好使用第二种，只要做好修改的相关记录就行，算是一劳永逸。
+
+详见[AndroidX适配问题]()
+
+## 10.Flutter Android 打包
+打包本身流程没有问题，配置好签名文件，执行flutter build apk命令。但是发现打包后没有将插件中的AndroidManifest.xml文件合并。比如我有使用image_picker插件，它的AndroidManifest.xml文件如下：
+
+![](https://user-gold-cdn.xitu.io/2019/6/12/16b4bd84a4f8e14a?imageView2/0/w/1280/h/960/format/webp/ignore-error/1)
+
+可以看到有权限的及Android 7.0FileProvider的声明。诸如此类的信息没有打包进去（但是引用xml中的flutter_image_picker_file_paths文件却在），导致我实际使用这些功能时没有反应，但是在平时的调试过程中却是好的。
+中间我发现打包后的App名称也是之前的，怀疑是缓存问题，所以我手动删除了项目根目录的build与.gradle文件夹，重新打包就好了。所以打包后最好检查一下AndroidManifest.xml文件，避免此类缓存造成的问题。
+
+
+## 11.其他
+
+
+1. Container 功能强大，设置宽高、padding、margin、背景色、背景图、圆角、阴影等都可以使用它。
+
+
+2. 有些widget 自带padding 属性，所以不必多套一层Padding部件。（比如ListView、GridView、Container、ScrollView、Button ）
+
+
+3. 尽量使用const来定义常量。比如padding、color、style 这些地方：
+
+```dart
+class Colours {
+  static const Color text_dark = Color(0xFF333333);
+}
+
+Padding(
+  padding: const EdgeInsets.all(8.0),
+  child: Text(
+  	"Test",
+  	style: TextStyle(
+      fontSize: 26.0,
+      color: Colours.text_dark
+    )
+  )
+)
+
+```
+
+4. Dart2中的new 关键字可选，所以就不要选了，哈哈！！
+
+
+其实我在这中间遇到的小问题还有很多，有的暂时还没有找到好的方法去解决。不过这才刚刚开始，希望Flutter越来越好。
