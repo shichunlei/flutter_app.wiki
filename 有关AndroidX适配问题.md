@@ -1,4 +1,4 @@
-问题阐述
+# 问题阐述
 
 Android代码通常使用 android.support 库来确保向后兼容性。这些android.support 库已弃用，并替换为 AndroidX。AndroidX具有与旧库相同的功能和一些附加功能，但不幸的是，这两组库是不兼容的。
 
@@ -75,7 +75,7 @@ Finished with error: Gradle task assembleDebug failed with exit code 1
 
 Gradle的错误消息各不相同。有时消息直接提到“package androidx”或“package android.support”。但是，Gradle错误消息通常不明显，而是出现“AAPT”，“AAPT2”，或者提到“解析资源”失败。但其实就是AndroidX兼容性问题。下面就来解决一下该问题。
 
-在Flutter应用中修复AndroidX崩溃
+# 在Flutter应用中修复AndroidX崩溃
 可以通过以下两种方式修复编译时Flutter应用程序的错误：
 
 该应用程序使用AndroidX插件，其主build.gradle文件的 compileSdkVersion版本低于28。
@@ -83,13 +83,13 @@ Gradle的错误消息各不相同。有时消息直接提到“package androidx�
 
 必须通过手动将代码迁移到同一个库或降级到仍使用原始支持库的插件版本来解决这些问题。
 
-如何将Flutter应用程序迁移到AndroidX
+# 如何将Flutter应用程序迁移到AndroidX
 
 注意： 如果应用程序主动使用依赖旧支持库的任何插件，则无法将应用程序完全迁移到AndroidX。如果您的应用依赖于使用旧android.support 软件包的插件，则需要避免使用AndroidX。
 
 首先要确保compileSdkVersion至少28在 app/build.gradle。此属性控制Gradle用于构建APK的Android SDK版本。它不会影响您的应用可以运行的最低SDK版本。
 
-方式一 （推荐）：使用Android Studio迁移您的应用
+## 方式一 （推荐）：使用Android Studio迁移您的应用
 这需要最新版本的Android Studio。按照以下步骤：
 
 将您的Flutter应用程序导入Android Studio，以便IDE可以按照在Android Studio中编辑Android代码并完全支持IDE的步骤来解析Android代码 。
@@ -104,7 +104,7 @@ android.enableJetifier=true
 
 要迁移不使用任何需要转换的依赖项的第三方库的现有项目，可以将android.useAndroidX标志设置为 true，将android.enableJetifier标志设置为false。
 
-方式二（不推荐）：手动迁移您的应用，虽然是不推荐，但如果方法一对你不生效，还是老实用手动吧。
+## 方式二（不推荐）：手动迁移您的应用，虽然是不推荐，但如果方法一对你不生效，还是老实用手动吧。
 以下是您可能需要在此过程中执行的一些步骤，此处列出以供参考。但是，您需要执行的具体操作取决于您的构建配置，并且可能与此处建议的示例更改不同。
 
 在android/gradle/wrapper/gradle-wrapper.properties更改以distributionUrl这样开头的行：
@@ -132,8 +132,10 @@ dependencies {
 
 在android/gradle.properties，附加
 
-`android.enableJetifier=true
-android.useAndroidX=true`
+`
+android.enableJetifier=true
+android.useAndroidX=true
+`
 
 在android/app/build.gradle：
 
@@ -163,7 +165,7 @@ androidTestImplementation 'androidx.test:runner:1.1.1'
 androidTestImplementation 'androidx.test.espresso:espresso-core:3.1.1'
 `
 
-避免使用AndroidX
+## 避免使用AndroidX
 如果您希望或需要避免迁移到AndroidX，您需要将插件依赖项固定在pubspec.yaml迁移之前的最后一个主要版本中。
 
 这些是flutter/plugins AndroidX之前的所有软件包的最新可用版本：
@@ -202,7 +204,7 @@ androidTestImplementation 'androidx.test.espresso:espresso-core:3.1.1'
 * webview_flutter：0.2.0
 请注意，这不是使用AndroidX的所有Flutter插件的详尽列表，并且您的应用中的AndroidX依赖项可能来自除此之外的其他插件。
 
-对于插件维护者：将Flutter插件迁移到AndroidX
+## 对于插件维护者：将Flutter插件迁移到AndroidX
 将Flutter插件迁移到AndroidX的过程基本上与 迁移Flutter应用程序相同，但还有一些其他问题和一些细微的变化。
 
 确保为此更改增加插件的主要版本，并在插件的更改日志中清楚地记录它。这种重大变化需要手动迁移以便用户修复。Pub会根据插件是1.0.0之前还是之后的情况对数字进行不同的处理。第一个数字是1.0.0或更高版本的插件的主要版本。对于1.0.0以下的插件，中间数字被认为是主要版本。
