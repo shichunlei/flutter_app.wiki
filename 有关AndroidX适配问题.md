@@ -1,8 +1,8 @@
 # 问题阐述
 
-Android代码通常使用 `android.support` 库来确保向后兼容性。这些`android.support` 库已弃用，并替换为 <code>AndroidX</code>。AndroidX具有与旧库相同的功能和一些附加功能，但不幸的是，这两组库是不兼容的。
+Android代码通常使用 `android.support` 库来确保向后兼容性。这些`android.support` 库已弃用，并替换为 `AndroidX`。`AndroidX`具有与旧库相同的功能和一些附加功能，但不幸的是，这两组库是不兼容的。
 
-尝试构建依赖于两组库的APK时，Gradle崩溃。类似如下错误：
+尝试构建依赖于两组库的APK时，`Gradle`崩溃。类似如下错误：
 
 
 ```java
@@ -78,37 +78,37 @@ Gradle的错误消息各不相同。有时消息直接提到“package androidx�
 # 在Flutter应用中修复AndroidX崩溃
 可以通过以下两种方式修复编译时Flutter应用程序的错误：
 
-该应用程序使用AndroidX插件，其主build.gradle文件的 compileSdkVersion版本低于28。
-该应用程序同时使用已弃用和AndroidX代码。
+该应用程序使用`AndroidX`插件，其主`build.gradle`文件的 `compileSdkVersion`版本低于`28`。
+该应用程序同时使用已弃用和`AndroidX`代码。
 
 必须通过手动将代码迁移到同一个库或降级到仍使用原始支持库的插件版本来解决这些问题。
 
-# 如何将Flutter应用程序迁移到AndroidX
+# 如何将`Flutter`应用程序迁移到`AndroidX`
 
-注意： 如果应用程序主动使用依赖旧支持库的任何插件，则无法将应用程序完全迁移到AndroidX。如果您的应用依赖于使用旧android.support 软件包的插件，则需要避免使用AndroidX。
+注意： 如果应用程序主动使用依赖旧支持库的任何插件，则无法将应用程序完全迁移到`AndroidX`。如果您的应用依赖于使用旧`android.support` 软件包的插件，则需要避免使用`AndroidX`。
 
-首先要确保compileSdkVersion至少28在 app/build.gradle。此属性控制Gradle用于构建APK的Android SDK版本。它不会影响您的应用可以运行的最低SDK版本。
+首先要确保`compileSdkVersion`至少`28`在 `app/build.gradle`。此属性控制`Gradle`用于构建APK的`Android SDK`版本。它不会影响您的应用可以运行的最低SDK版本。
 
-## 方式一 （推荐）：使用Android Studio迁移您的应用
-这需要最新版本的Android Studio。按照以下步骤：
+## 方式一 （推荐）：使用`Android Studio`迁移您的应用
+这需要最新版本的`Android Studio`。按照以下步骤：
 
 将您的Flutter应用程序导入Android Studio，以便IDE可以按照在Android Studio中编辑Android代码并完全支持IDE的步骤来解析Android代码 。
 按照以下说明进行操作。
-使用Android Studio 3.2及更高版本，您可以通过从菜单栏中选择Refactor> Migrate to AndroidX，快速迁移现有项目以使用AndroidX 。
-如果您有任何尚未迁移到AndroidX名称空间的Maven依赖项，那么当您true在 gradle.properties文件中设置以下两个标志时，Android Studio构建系统也会为您迁移这些依赖项：
+使用Android Studio 3.2及更高版本，您可以通过从菜单栏中选择`Refactor`> `Migrate to AndroidX`，快速迁移现有项目以使用AndroidX 。
+如果您有任何尚未迁移到AndroidX名称空间的Maven依赖项，那么当您`true`在 `gradle.properties`文件中设置以下两个标志时，Android Studio构建系统也会为您迁移这些依赖项：
 
 ```java
 android.useAndroidX=true
 android.enableJetifier=true
 ```
 
-要迁移不使用任何需要转换的依赖项的第三方库的现有项目，可以将android.useAndroidX标志设置为 true，将android.enableJetifier标志设置为false。
+要迁移不使用任何需要转换的依赖项的第三方库的现有项目，可以将android.useAndroidX标志设置为 true，将`android.enableJetifier`标志设置为false。
 
 ## 方式二（不推荐）：手动迁移您的应用，虽然是不推荐，但如果方法一对你不生效，还是老实用手动吧。
 以下是您可能需要在此过程中执行的一些步骤，此处列出以供参考。但是，您需要执行的具体操作取决于您的构建配置，并且可能与此处建议的示例更改不同。
 
-在android/gradle/wrapper/gradle-wrapper.properties更改以distributionUrl这样开头的行：
-至少是4.10.2
+在`android/gradle/wrapper/gradle-wrapper.properties`更改以`distributionUrl`这样开头的行：
+至少是`4.10.2`
 
 ```java
 distributionUrl=https\://services.gradle.org/distributions/gradle-4.10.2-all.zip
