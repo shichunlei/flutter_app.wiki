@@ -198,7 +198,7 @@ void main(){
 
 ```
 
-> 5. 输入键盘
+###  5. 输入键盘
 
 > 当TextField的keyboardType属性设置为TextInputType.phone 或TextInputType.number时，IOS系统弹出的数字输入键盘没有"完成"按钮，导致输入法无法关闭。当然了Android不存在这个问题。
 
