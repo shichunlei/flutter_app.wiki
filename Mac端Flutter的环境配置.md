@@ -1,3 +1,6 @@
+![](https://user-gold-cdn.xitu.io/2019/6/15/16b5babe45183b8e?imageView2/1/w/1304/h/734/q/85/format/webp/interlace/1)
+
+
 # 前言
 
 > 最近Flutter已经疯狂的刷屏了各个技术博客、技术网站，完全有一统天下的气势。所以最近也决定开始尝尝鲜，从零开始一步步的来探索Flutter的世界。就从环境搭建开始，记录一下自己探索Flutter的过程。
