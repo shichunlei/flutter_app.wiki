@@ -390,8 +390,45 @@ class _TestState extends State<Test> with AutomaticKeepAliveClientMixin{
 可以看到有权限的及Android 7.0FileProvider的声明。诸如此类的信息没有打包进去（但是引用xml中的flutter_image_picker_file_paths文件却在），导致我实际使用这些功能时没有反应，但是在平时的调试过程中却是好的。
 中间我发现打包后的App名称也是之前的，怀疑是缓存问题，所以我手动删除了项目根目录的build与.gradle文件夹，重新打包就好了。所以打包后最好检查一下AndroidManifest.xml文件，避免此类缓存造成的问题。
 
+## 11. Editing Flutter使用CupertinoAlertDialog 报 'alertDialogLabel' was called on null.
 
-## 11.其他
+
+我在主界面监听返回键, 然后希望弹出 CupertinoAlertDialog 让用户确认是否退出, 一开始都好好的, 在我经过打包成apk之后, 这个 CupertinoAlertDialog 就开始一直报错
+![](https://user-gold-cdn.xitu.io/2019/1/18/1685fd5932cb5d43?imageView2/0/w/1280/h/960/format/webp/ignore-error/1)
+一顿操作, 还是无果...只能求助谷歌, 果然翻到一个答案:
+![](https://user-gold-cdn.xitu.io/2019/1/18/1685fd73003334b1?imageView2/0/w/1280/h/960/format/webp/ignore-error/1)
+也就是在 main.dart 的 MaterialApp 加入这个属性:
+```dart
+localizationsDelegates: [
+  GlobalMaterialLocalizations.delegate,
+  GlobalWidgetsLocalizations.delegate,
+  YabandLocalizationsDelegate.delegate,
+  const FallbackCupertinoLocalisationsDelegate(), //加入这个, 上面三个是我用来国际化的
+],
+```
+然后创建对应的 class :
+```dart
+class FallbackCupertinoLocalisationsDelegate
+    extends LocalizationsDelegate<CupertinoLocalizations> {
+  const FallbackCupertinoLocalisationsDelegate();
+
+  @override
+  bool isSupported(Locale locale) => true;
+
+  @override
+  Future<CupertinoLocalizations> load(Locale locale) =>
+      DefaultCupertinoLocalizations.load(locale);
+
+  @override
+  bool shouldReload(FallbackCupertinoLocalisationsDelegate old) => false;
+}
+```
+这样就 ok 咯~~~
+
+再次运行, 完美弹出 CupertinoAlertDialog ~
+
+
+## 12.其他
 
 
 1. Container 功能强大，设置宽高、padding、margin、背景色、背景图、圆角、阴影等都可以使用它。
@@ -422,5 +459,3 @@ Padding(
 
 4. Dart2中的new 关键字可选，所以就不要选了，哈哈！！
 
-
-其实我在这中间遇到的小问题还有很多，有的暂时还没有找到好的方法去解决。不过这才刚刚开始，希望Flutter越来越好。
