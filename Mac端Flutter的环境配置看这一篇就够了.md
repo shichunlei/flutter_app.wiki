@@ -104,13 +104,14 @@ export PATH=${PATH}:${ANDROID_HOME}/tools
 export PATH=${PATH}:${ANDROID_HOME}/platform-tools
 ```
 
-分别是：
+> 分别是：
 
 * 安卓sdk的路径
 * 安卓的模拟器路径
 * 安卓tools路径
 * 安卓平台工具
-接下来我们再用flutter doctor检查的时候，显示的信息如下图
+
+> 接下来我们再用flutter doctor检查的时候，显示的信息如下图
 
 ![](https://user-gold-cdn.xitu.io/2019/6/15/16b5bc3089b77e04?imageView2/0/w/1280/h/960/format/webp/ignore-error/1)
 
@@ -135,23 +136,30 @@ export PATH=${PATH}:${ANDROID_HOME}/platform-tools
 > 在AS中找到模拟器配置如下图并选择
 
 ![](https://user-gold-cdn.xitu.io/2019/6/15/16b5bc30b1b7e180?imageView2/0/w/1280/h/960/format/webp/ignore-error/1)
+
 > 接着就创建设备，选择设备
 
 
 ![](https://user-gold-cdn.xitu.io/2019/6/15/16b5bc30b4b19926?imageView2/0/w/1280/h/960/format/webp/ignore-error/1)
 
 > 选择系统
+
 ![](https://user-gold-cdn.xitu.io/2019/6/15/16b5bc30c3d986c7?imageView2/0/w/1280/h/960/format/webp/ignore-error/1)
+
 > 最后点击下载就完成了。
 
 ### 6、配置iOS环境
+
 > 我们配置完了安卓的环境，再来flutter doctor检测一下。
 
 ![](https://user-gold-cdn.xitu.io/2019/6/15/16b5bc30d5b813fe?imageView2/0/w/1280/h/960/format/webp/ignore-error/1)
 
 > 情况是这样的。目前1.5.4版本的Flutter需要匹配新版本的Xcode10.2.1。按照他提示的来试试，提示我Xcode版本太低了，需要升级Xcode
+
 ![](https://user-gold-cdn.xitu.io/2019/6/15/16b5bc30e6c46343?imageView2/0/w/1280/h/960/format/webp/ignore-error/1)
+
 > 更新到最新的之后，继续走下面的步骤依旧会报错。那么我们可以试试下面的这个办法：
+
 ```bash
 $ brew link pkg-config
 $ brew install --HEAD usbmuxd
@@ -163,18 +171,28 @@ $ brew install ideviceinstaller
 > 这些执行完之后执行一下flutter doctor
 
 ![](https://user-gold-cdn.xitu.io/2019/6/16/16b5be1df858743e?imageView2/0/w/1280/h/960/format/webp/ignore-error/1)
+
 > 最后还真是没错，全部配置完成了！那么我们就把iOS的也配置完毕了。
+
 ### 7、VSCode的使用
+
 > VSCode上面使用的话，就简单多了，这里我就简答的赘述一下。 只需要将Dart和Flutter插件都下载下来
+
 ![](https://user-gold-cdn.xitu.io/2019/6/15/16b5bc30e96f17f1?imageView2/0/w/1280/h/960/format/webp/ignore-error/1)
 
 > 然后command+shift+p输入flutter，选择Flutter：New Project
+
 ![](https://user-gold-cdn.xitu.io/2019/6/15/16b5bc30eeda21ad?imageView2/0/w/1280/h/960/format/webp/ignore-error/1)
+
 > 输入要创建的项目的名称和存放项目的地址。如果提示需要指明flutter的SDK的路径，那就选择根目录那个经过解压得来的flutter的文件夹就好了。
 接下来是这样一个界面
+
 ![](https://user-gold-cdn.xitu.io/2019/6/15/16b5bc30f9c47f28?imageView2/0/w/1280/h/960/format/webp/ignore-error/1)
+
 > 接下来我们选择View->Start Debugging来运行项目。
+
 ![](https://user-gold-cdn.xitu.io/2019/6/15/16b5bc30fd76919a?imageView2/0/w/1280/h/960/format/webp/ignore-error/1)
+
 > 当然这个过程需要你把Xcode的模拟器打开。运行完之后就能看到这个界面，也就是你的第一个Flutter工程啦！
 
 ![](https://user-gold-cdn.xitu.io/2019/6/15/16b5bc30f19a2878?imageView2/0/w/1280/h/960/format/webp/ignore-error/1)
