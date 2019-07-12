@@ -86,6 +86,7 @@ i18n.dart 提供在运行时提取不同国家语言字符串的功能方法
 基本上，如果项目中没有太过复杂的要求，只提供这种字符串国际化足够，但有些情况下， 针对不同的语言环境，图片也需要动态进行更替，关于更换图片的逻辑，放到文章下面介绍换肤功能的时候再考虑。
 
 
+## [ios额外需要的步骤](https://flutter.dev/docs/development/accessibility-and-localization/internationalization#appendix-updating-the-ios-app-bundle)
 
 
 
