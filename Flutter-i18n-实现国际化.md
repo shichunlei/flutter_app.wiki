@@ -36,23 +36,10 @@ Flutter 入口程序一般都是这个样子,针对涉及国际化的每个字�
 
 |字段|含义|
 |----|----|
-
-
-
-localizationsDelegates
-国际化代理类,这个只需知道是国际化字符串资源类的集合即可,一般我们会将自定义的国际化字符串对象在这里声明;具体功能可以查看[LocalizationsDelegate]类
-
-
-supportedLocales
-系统支持的语言环境,比如中文简体,中文繁体等等,注意的是,locale要同时赋值语言和国家,以英文为例:Locale("en", "")
-
-
-localeResolutionCallback
-如果当前手机设置的语言环境或者说宿主app设置的语言环境不在 supportedLocales 中,那么需要默认一个locale值,不默认也可以,系统会默认取支持列表supportedLocales中第一个值
-
-
-locale
-自己设定一个当前语言locale,如果不设置或者设置为null,就取宿主app当前的语言环境(等价于设置语言环境为:"跟随系统")
+|localizationsDelegates|国际化代理类,这个只需知道是国际化字符串资源类的集合即可,一般我们会将自定义的国际化字符串对象在这里声明;具体功能可以查看[LocalizationsDelegate]类|
+|supportedLocales|系统支持的语言环境,比如中文简体,中文繁体等等,注意的是,locale要同时赋值语言和国家,以英文为例:Locale("en", "")|
+|localeResolutionCallback|如果当前手机设置的语言环境或者说宿主app设置的语言环境不在 supportedLocales 中,那么需要默认一个locale值,不默认也可以,系统会默认取支持列表supportedLocales中第一个值|
+|locale|自己设定一个当前语言locale,如果不设置或者设置为null,就取宿主app当前的语言环境(等价于设置语言环境为:"跟随系统")|
 
 
 
