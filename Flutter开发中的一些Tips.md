@@ -432,8 +432,19 @@ class FallbackCupertinoLocalisationsDelegate
 
 > 再次运行, 完美弹出 CupertinoAlertDialog ~
 
+## 12.Cannot fit requested classes in a single dex file (# methods: 66522 > 65536)
 
-## 12.其他
+解决：
+
+> cd  android/app/
+
+> 修改build.gradle
+
+> 在defaultConfig模块添加 multiDexEnabled true
+
+> 在dependencies模块添加  implementation 'com.android.support:multidex:1.0.3'
+
+## 13.其他
 
 
 ### 1. Container 功能强大，设置宽高、padding、margin、背景色、背景图、圆角、阴影等都可以使用它。
