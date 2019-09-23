@@ -249,6 +249,7 @@ canvas.drawRRect(RRect.fromLTRBR(50, 150, 200, 250, Radius.elliptical(10.0, 30.0
 ## 绘制嵌套矩形  - `drawDRRect(RRect outer, RRect inner, Paint paint)  `
 
 
+> 和drawRRect类似，使用RRect确定内部、外部矩形大小及弧度，使用paint来完成绘制。
 > 第一个参数的区域必须包括第二个参数的区域,否则无法显示；
 
 
@@ -258,6 +259,38 @@ canvas.drawDRRect(RRect.fromLTRBR(50, 50, 200, 100, Radius.circular(10.0)),
 ```
 
 ![](https://user-gold-cdn.xitu.io/2019/2/17/168fa8ac59a88b3f?imageView2/0/w/1280/h/960/format/webp/ignore-error/1)
+
+
+```dart
+//绘制两个矩形
+    Rect rect1 = Rect.fromCircle(center: Offset(100.0, 100.0), radius: 60.0);
+    Rect rect2 = Rect.fromCircle(center: Offset(100.0, 100.0), radius: 40.0);
+
+    //分别绘制外部圆角矩形和内部的圆角矩形
+    RRect outer = RRect.fromRectAndRadius(rect1, Radius.circular(10.0));
+    RRect inner = RRect.fromRectAndRadius(rect2, Radius.circular(10.0));
+    canvas.drawDRRect(outer, inner, _paint);
+```
+
+![](https://img2018.cnblogs.com/blog/1115039/201907/1115039-20190727153747017-1061132154.png)
+
+
+```dart
+@override
+  void paint(Canvas canvas, Size size) {
+      
+   //绘制两个矩形
+    Rect rect1 = Rect.fromCircle(center: Offset(150.0, 40.0), radius: 60.0);
+    Rect rect2 = Rect.fromCircle(center: Offset(150.0, 40.0), radius: 40.0);
+
+    //分别绘制外部圆角矩形和内部的圆角矩形
+    RRect outer = RRect.fromRectAndRadius(rect1, Radius.circular(30.0));
+    RRect inner = RRect.fromRectAndRadius(rect2, Radius.circular(10.0));
+    canvas.drawDRRect(outer, inner, _paint);
+  }
+```
+
+![](https://img2018.cnblogs.com/blog/1115039/201907/1115039-20190727154042845-1274934615.png)
 
 
 ## 画圆 - drawCircle(Offset c, double radius, Paint paint)
