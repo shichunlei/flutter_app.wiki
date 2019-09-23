@@ -53,26 +53,6 @@ child:  CustomPaint(
     size: Size(200,200),
     painter: MyPainter())
 ```
-# 开始：Paint()
-
-> 自定义绘制非常简单，创建好 Paint 对象，重写 paint()，绘制代码放在paint()里面，大概就是这样：
-
-```dart
-Paint _paint = Paint()
-  ..color = Colors.amber //画笔颜色
-  ..strokeCap = StrokeCap.round //画笔笔触类型
-  ..isAntiAlias = true //是否启动抗锯齿
-  ..strokeWidth = 15.0; //画笔的宽度
-
-@override
-void paint(Canvas canvas, Size size) {
-  // 画个实心圆
-  canvas.drawCircle(Offset(200, 200), 100, _paint);
-}
-
-```
-
-![](https://user-gold-cdn.xitu.io/2019/2/16/168f52d675e9a5ce?imageView2/0/w/1280/h/960/format/webp/ignore-error/1)
 
 # Canvas（画布）
 
