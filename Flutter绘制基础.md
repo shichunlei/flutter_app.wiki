@@ -69,7 +69,10 @@ void paint(Canvas canvas, Size size) {
 |isAntiAlias	|bool|	true|	是否启动抗锯齿|
 |blendMode|	BlendMode	|BlendMode.exclusion	|颜色混合模式【官网可查】|
 |style	|PaintingStyle|	PaintingStyle.fill	|绘画样式，默认为填充|
-|colorFilter	|ColorFilter	|ColorFilter.mode(Colors.blueAccent,BlendMode.exclusion)	|颜色渲染模式，一般是矩阵效果来改变的，Flutter只能使用颜色混合模式|
+|colorFilter	|ColorFilter	|ColorFilter.mode(
+Colors.blueAccent,
+BlendMode.exclusion
+)	|颜色渲染模式，一般是矩阵效果来改变的，Flutter只能使用颜色混合模式|
 |maskFilter	|MaskFilter	|MaskFilter.blur(BlurStyle.inner,3.0)|	模糊遮罩效果，Flutter只有这个|
 |filterQuality|	FilterQuality|	FilterQuality.high	|颜色渲染模式的质量|
 |stokeWidth|	double	|16.0|	画笔的粗细|
