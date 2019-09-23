@@ -50,6 +50,16 @@ void paint(Canvas canvas, Size size) {
 > Canvas.drawXXX() 系列方法和 Paint 的基础掌握了，就能够进行简单的绘制需求。
 
 1. Canvas 类下的所有 draw- 开头的方法，例如 drawCircle() drawArc()
+
+|方法|	功能|
+|:--:|:--:|
+|drawLine()|	画直线|
+|drawCricle()|	画圆|
+|drawOval()	|画椭圆|
+|drawRect()	|画矩形|
+|drawPoints()|	画点|
+|drawArc()	|画圆弧|
+
 2. Paint 的初始化
 
 ```dart
