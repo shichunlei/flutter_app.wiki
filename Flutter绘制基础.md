@@ -246,11 +246,10 @@ canvas.drawRRect(RRect.fromLTRBR(50, 150, 200, 250, Radius.elliptical(10.0, 30.0
 > 下面这个矩形看似纵向拉伸过了，其实没有，只是圆角模式是 elliptical （椭圆）
 
 
-## 画矩形环 - drawDRRect(RRect outer, RRect inner, Paint paint)  
+## 绘制嵌套矩形  - `drawDRRect(RRect outer, RRect inner, Paint paint)  `
 
 
 > 第一个参数的区域必须包括第二个参数的区域,否则无法显示；
-
 
 
 ```dart
