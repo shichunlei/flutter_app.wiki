@@ -63,16 +63,13 @@ void paint(Canvas canvas, Size size) {
 2. Paint 的初始化
 
 |属性名|	类型	|参考值|	功能|
-|:--:|:--:|:--:|:--:|
+|:--|:--|:--|:--|
 |color	|Colors	|Colors.blueAccent|	画笔颜色|
 |strokeCap|	StrokeCap|	StrokeCap.round	画笔笔触类型|
 |isAntiAlias	|bool|	true|	是否启动抗锯齿|
 |blendMode|	BlendMode	|BlendMode.exclusion	|颜色混合模式【官网可查】|
 |style	|PaintingStyle|	PaintingStyle.fill	|绘画样式，默认为填充|
-|colorFilter	|ColorFilter	|ColorFilter.mode(
-Colors.blueAccent,
-BlendMode.exclusion
-)	|颜色渲染模式，一般是矩阵效果来改变的，Flutter只能使用颜色混合模式|
+|colorFilter	|ColorFilter	|ColorFilter.mode(Colors.blueAccent,BlendMode.exclusion)	|颜色渲染模式，一般是矩阵效果来改变的，Flutter只能使用颜色混合模式|
 |maskFilter	|MaskFilter	|MaskFilter.blur(BlurStyle.inner,3.0)|	模糊遮罩效果，Flutter只有这个|
 |filterQuality|	FilterQuality|	FilterQuality.high	|颜色渲染模式的质量|
 |stokeWidth|	double	|16.0|	画笔的粗细|
@@ -187,6 +184,17 @@ canvas.drawOval(Rect.fromLTWH(50, 50, 100, 50), _paint);
 _paint.style = PaintingStyle.stroke;
 canvas.drawOval(Rect.fromLTWH(170, 50, 100, 50), _paint);
 ```
+
+> 这里涉及了Rect的创建的方式：
+
+> Rect的创建方式是多样的。包括：
+
+* fromPoints(Offset a ,offset b): 左上和右下角坐标来确定内切矩形的大小和位置。
+* fromCircle({Offset center,double radius}):圆形的中心点坐标和半径确定外切矩形的大小和位置
+* fromLTRB(left,top,right,bottom): 使用矩形的上下左右的X、Y边界值来确定矩形的大小和位置
+* fromLTWH(left,top,width,height): 使用矩形的左上角的x、y坐标及矩形的宽高来确定矩形的大小和位置
+
+
 
 ![](https://user-gold-cdn.xitu.io/2019/2/16/168f59883925e2ba?imageView2/0/w/1280/h/960/format/webp/ignore-error/1)
 
@@ -484,12 +492,4 @@ for (int i = 0; i<5 ;i++){
 
 
 ![](https://user-gold-cdn.xitu.io/2019/2/18/168fff35731b20d2?imageView2/0/w/1280/h/960/format/webp/ignore-error/1)
-
-
-
-
-
-
-
-
 
