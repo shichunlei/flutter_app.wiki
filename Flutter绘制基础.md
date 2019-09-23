@@ -5,26 +5,24 @@
 
 # CustomPaint
 
+构造方法：
+
 ```dart
-CustomPaint(
-  painter: Sky(),
-  child: Center(
-    child: Text(
-      'Once upon a time...',
-      style: const TextStyle(
-        fontSize: 40.0,
-        fontWeight: FontWeight.w900,
-        color: Color(0xFFFFFFFF),
-      ),
-    ),
-  ),
-)
+const CustomPaint({
+    Key key,
+    this.painter,
+    this.foregroundPainter,
+    this.size = Size.zero,
+    this.isComplex = false,
+    this.willChange = false,
+    Widget child,
+  }) :super(key: key, child: child);
 ```
 
-> 当在绘制阶段时, CustomPaint 首先会调用 painter 在画布上进行绘制, 然后再绘制它的 child 控件, child 绘制完成之后会调用 foregroundPainter 进行绘制. 画布的坐标系和 CustomPaint 的坐标系匹配. CustomPaint 有个 Size 属性标识将绘制多大的区域, 绘制时这个 Size 属性将会传递到 CustomPainter 的 paint 方法中, 具体的绘制就在paint 方法中进行, void paint(Canvas canvas, Size size); 的方法签名中的两个参数:
 
-* canvas: 用于绘制的画布, 注意: 该画布是应用所有控件都在使用的, 所以通过这个画布其实是可以绘制充满屏幕的内容的
-* size: 表示应该绘制的区域大小, 每次绘制都应该限制在这个区域内, 否则可能会覆盖了其他控件的绘制结果
+>       我们只需要关心三个参数，painter，foregroundPainter 和 child  ， 这里需要说明一下，painter 是绘制的 backgroud 层，而child 是在backgroud之上绘制，foregroundPainter 是在 child 之上绘制，所以这里就有了个层级关系，这跟android里面的backgroud与foreground是一个意思，那这两个painter的应用场景是什么呢？假如你只是单纯的想绘制一个图形，只用painter就可以了，但是如果你想给绘制区域添加一个背景（颜色，图片，等等），这时候如果使用 painter是会有问题的，painter的绘制会被child 层覆盖掉，此时你只需要将painter替换成foregroundPainter,然会颜色或者图片传递给child即可。
+
+>       如果是Android绘制几何图形，应该是重写View的onLayout() 和 onDraw方法，但是Flutter实现绘制，必须继承CustomPainter并重写 paint（Canvascanvas, Size size）和 shouldRepaint (CustomPainteroldDelegate) 方法 ，第一个参数canvas就是我们绘制的画布了（跟Android一模一样），paint第二个参数Size就是上面CustomPaint构造方法传入的size, 决定绘制区域的宽高信息
 
 
 # CustomPainter
@@ -45,6 +43,11 @@ class MyPainter extends CustomPainter{
   }
 }
 ```
+
+> 当在绘制阶段时, CustomPaint 首先会调用 painter 在画布上进行绘制, 然后再绘制它的 child 控件, child 绘制完成之后会调用 foregroundPainter 进行绘制. 画布的坐标系和 CustomPaint 的坐标系匹配. CustomPaint 有个 Size 属性标识将绘制多大的区域, 绘制时这个 Size 属性将会传递到 CustomPainter 的 paint 方法中, 具体的绘制就在paint 方法中进行, void paint(Canvas canvas, Size size); 的方法签名中的两个参数:
+
+* canvas: 用于绘制的画布, 注意: 该画布是应用所有控件都在使用的, 所以通过这个画布其实是可以绘制充满屏幕的内容的
+* size: 表示应该绘制的区域大小, 每次绘制都应该限制在这个区域内, 否则可能会覆盖了其他控件的绘制结果
 
 > 然后放在父控件的child里用CustomPaint包裹
 
@@ -262,7 +265,20 @@ canvas.drawDRRect(RRect.fromLTRBR(50, 50, 200, 100, Radius.circular(10.0)),
 
 
 ```dart
-//绘制两个矩形
+class MyPainter extends CustomPainter {
+  
+  ///[定义画笔]
+  Paint _paint = Paint()
+  ..color = Colors.blueAccent //画笔颜色
+  ..strokeCap = StrokeCap.round//画笔笔触类型
+  ..isAntiAlias = true //是否启动抗锯齿
+  ..style = PaintingStyle.stroke //绘画风格，默认为填充
+  ..strokeWidth = 5.0; //画笔的宽度
+
+  @override
+  void paint(Canvas canvas, Size size) {
+      
+   //绘制两个矩形
     Rect rect1 = Rect.fromCircle(center: Offset(100.0, 100.0), radius: 60.0);
     Rect rect2 = Rect.fromCircle(center: Offset(100.0, 100.0), radius: 40.0);
 
@@ -270,6 +286,13 @@ canvas.drawDRRect(RRect.fromLTRBR(50, 50, 200, 100, Radius.circular(10.0)),
     RRect outer = RRect.fromRectAndRadius(rect1, Radius.circular(10.0));
     RRect inner = RRect.fromRectAndRadius(rect2, Radius.circular(10.0));
     canvas.drawDRRect(outer, inner, _paint);
+  }
+
+  @override
+  bool shouldRepaint(CustomPainter oldDelegate) {
+    return null;
+  }
+}
 ```
 
 ![](https://img2018.cnblogs.com/blog/1115039/201907/1115039-20190727153747017-1061132154.png)
