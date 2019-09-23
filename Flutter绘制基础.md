@@ -70,6 +70,7 @@ Paint _paint = Paint()
 > 好了，基础介绍完了，大家可以直接点击下方，打开Flutter官方文档查看原汁原味的资料哦
 
 1.[Canvas](https://api.flutter.dev/flutter/dart-ui/Canvas-class.html)
+
 2.[Paint](https://api.flutter.dev/flutter/dart-ui/Paint-class.html)
 
 
@@ -227,36 +228,242 @@ canvas.drawArc(new Rect.fromLTWH(50, 50, 100, 50), 100.0* (pi / 180.0), 90 * (pi
 
 
 
-## 
+## 画路径 - `drawPath(Path path, Paint paint) `
 
-> 
+
+> 这个方法通过描述路径的方式来绘制图形，用法大概是这样：
+
+
 
 ```dart
-
+ Path _path = Path();
+  @override
+  void paint(Canvas canvas, Size size) {
+    _paint.style = PaintingStyle.stroke; // 画线模式
+    _path.addArc(new Rect.fromLTWH(50, 50, 50, 50), 135.0 * (pi / 180.0), 225.0 * (pi / 180.0));
+    _path.addArc(new Rect.fromLTWH(100, 50, 50, 50), 180.0 * (pi / 180.0), 225.0 * (pi / 180.0));
+    _path.lineTo(100, 140);
+    _path.lineTo(58, 93);
+    canvas.drawPath(_path, _paint);
+  }
 ```
 
-![]()
+![](https://user-gold-cdn.xitu.io/2019/2/17/168fad2bdc6467ab?imageView2/0/w/1280/h/960/format/webp/ignore-error/1)
+
+
+#### Path 主要有方法如下：
+
+> 直接描述路径的方法还可以细分为两组：添加子图形和画线（直线或曲线）
+
+* addXXX() - 添加子图形（由于此类方法参数与上面介绍的画简单图形一样，就不多赘述了）
+
+1. `addArc(Rect oval, double startAngle, double sweepAngle)` - 添加圆弧
+2. `addOval(Rect oval)` - 添加圆
+3. `addPolygon(List<Offset> points, bool close)` - 添加一个由点的集合描述的多边形
+4. `addRect(Rect rect)` - 添加矩形
+5. `addRRect(Rect rect)` - 添加圆角矩形
+6. `addPath(Path path, Offset offset)` - 添加子路径
+
+* XXXTo() - 画线（直线或曲线）
 
 
 
-## 
+## 向目标位置画直线 - `lineTo(double x, double y) / relativelineTo(double x, double y) `
 
-> 
+
+> 从**当前位置**向目标位置画一条直线， x 和 y 是目标位置的坐标。这两个方法的区 别是， `lineTo(x, y)` 的参数是绝对坐标，而 `relativeLineTo(x, y)` 的参数是相对**当前位置的相对坐标** ；
+
+
 
 ```dart
-
+_paint.style = PaintingStyle.stroke; // 画线模式
+_path.lineTo(100, 100); // 由当前位置 (0, 0) 向 (100, 100) 画一条直线
+_path.relativeLineTo(100, 0); // 由当前位置 (100, 100) 向正右方画100像素的位置
+canvas.drawPath(_path, _paint);
 ```
 
-![]()
+![](https://user-gold-cdn.xitu.io/2019/2/17/168faf37197c2168?imageView2/0/w/1280/h/960/format/webp/ignore-error/1)
 
 
 
-## 
+## 画二阶贝塞尔曲线 - `quadraticBezierTo(double x1, double y1, double x2, double y2) /  relativeQuadraticBezierTo(double x1, double y1, double x2, double y2) `
 
-> 
+* [贝塞尔曲线是什么？](https://www.jianshu.com/p/0c9b4b681724)
+
+
+> x1，y1是控制点的坐标；x2，y2是结束点的坐标；relativeQuadraticBezierTo()同上面相对直线方法
 
 ```dart
-
+_paint.style = PaintingStyle.stroke; // 画线模式
+List<Offset> points = new List();
+points.add(new Offset(100, 50)); // 画出控制点位置，方便理解
+canvas.drawPoints(PointMode.points, points, _paint);
+_path.moveTo(0, 100); // 移动起点到（0,100）
+_path.quadraticBezierTo(100, 50, 200, 100);
+canvas.drawPath(_path, _paint);
 ```
 
-![]()
+![](https://user-gold-cdn.xitu.io/2019/2/17/168fb042071363d7?imageView2/0/w/1280/h/960/format/webp/ignore-error/1)
+
+
+
+## 画三阶贝塞尔曲线 - `cubicTo(double x1, double y1, double x2, double y2, double x3, double y3) / relativeCubicTo(double x1, double y1, double x2, double y2, double x3, double y3) `
+
+> 和上面这个 `quadraticBezierTo()`和`relativeQuadraticBezierTo()` 的二阶贝塞尔曲线同理，就不多说了。
+
+
+## 移动到某点 - `moveTo(double x, double y) / relativeMoveTo(double dx, double dy) `
+
+> 不论是直线还是贝塞尔曲线，都是以当前位置作为起点，而不能指定起点。但可以通过 moveTo(x, y) 或 relativeMoveTo(x, y) 来改变当前位置，从而间接地设置这些方法的起点。
+
+```dart
+_paint.style = PaintingStyle.stroke; // 画线模式
+_path.moveTo(20, 40); // 移动起点到（20,40）
+_path.lineTo(80, 100); // 画条斜线
+_path.moveTo(100, 40); // 移动起点到（100,20）
+_path.lineTo(100, 100); // 画条直线
+canvas.drawPath(_path, _paint);
+```
+
+![](https://user-gold-cdn.xitu.io/2019/2/17/168fb46c430009e8?imageView2/0/w/1280/h/960/format/webp/ignore-error/1)
+
+> 但凡事都有例外 `arcTo()` 这个方法并不从当前位置开始绘制
+
+
+## 画弧线 - arcTo(Rect rect, double startAngle, double sweepAngle, bool forceMoveTo) 
+
+> 前三个参数，我们已经很熟悉了，最后一个参数的意思是，画这个弧的时候是**拖着笔到起点**还是**抬下笔到起点**
+
+拖着笔
+
+![](https://user-gold-cdn.xitu.io/2019/2/17/168fb5774e03e3df?imageView2/0/w/1280/h/960/format/webp/ignore-error/1)
+
+抬着笔
+
+![](https://user-gold-cdn.xitu.io/2019/2/17/168fb57f56877447?imageView2/0/w/1280/h/960/format/webp/ignore-error/1)
+
+## 封闭当前路径 - `close() `
+
+```dart
+_paint.style = PaintingStyle.stroke; // 画线模式
+_path.moveTo(20, 40); // 移动起点到（20,20）
+_path.lineTo(80, 100); // 画条斜线
+_path.arcTo(new Rect.fromLTWH(60, 60, 100, 100), 0.0 * (pi / 180.0), 90.0 * (pi / 180.0), false);
+_path.close(); // 封闭当前路径
+canvas.drawPath(_path, _paint);
+```
+
+![](https://user-gold-cdn.xitu.io/2019/2/17/168fb5df7357247d?imageView2/0/w/1280/h/960/format/webp/ignore-error/1)
+
+
+> 到这里Canvas图形的绘制就讲的差不多了，图形简单时，使用 `drawCircle()` `drawRect()` 等方法来直接绘制；图形复杂时，使用 `drawPath()` 来绘制自定义图形。 除此之外， `Canvas` 还可以绘制图片和文字。
+
+## 画图片 - `drawImage(Image image, Offset p, Paint paint) / drawImageRect(Image image, Rect src, Rect dst, Paint paint) `
+
+> drawImage() 从指定点开始将图片宽高按像素绘制，由于无法控制图片的大小，并不常用；
+
+> 第一个参数是**`ui`**包下的**`Image`**,并不是 `**Image Widget**`；
+
+> **Image** 可以通过以下代码获取
+
+```dart
+ui.Image image;
+
+/**
+ * 初始化图片
+ *
+  Future<VoidCallback> initImage() async {
+    image = await _loadImage("./assets/images/img.jpg");
+    return null;
+  }
+
+  /**
+   * 通过assets路径，获取资源图片
+   */
+  Future<Image> _loadImage(String assets) async {
+    final ByteData data = await rootBundle.load(assets);
+    if (data == null) throw 'Unable to read data';
+    Codec codec = await ui.instantiateImageCodec(data.buffer.asUint8List());
+    FrameInfo frame = await codec.getNextFrame();
+    return frame.image;
+  }
+```
+
+> 然后在initState() 方法中初始化（  shouldRepaint() 方法一定要记得返回 true  ，否则无法重绘）
+
+```dart
+void initState() {
+  super.initState();
+  painter.initImage().then((val) {
+    setState(() {
+    });
+  });
+}
+```
+
+> 最后在 paint() 方法中填入以下代码：
+
+```dart
+canvas.drawImage(image, new Offset(0, 0), _paint);
+```
+![](https://user-gold-cdn.xitu.io/2019/2/18/168ffadc53c1ed5d?imageView2/0/w/1280/h/960/format/webp/ignore-error/1)
+
+> drawImageRect() 这个方法经常使用；主要了解第二个参数与第三个参数：
+
+* Rect src - 原图的区域，一般传图片的宽高
+* Rect dst - 显示的区域， 指图片显示的区域，如果原图区域宽高比与显示区域不一致，原图会被拉伸或压缩
+
+```dart
+canvas.drawImageRect(image, Offset(0.0, 0.0) & Size(image.width.toDouble(), image.height.toDouble()), Offset(0.0, 0.0) & Size(200, 200), _paint);
+```
+
+正常比例：
+
+![](https://user-gold-cdn.xitu.io/2019/2/18/168ffc6caed25d63?imageView2/0/w/1280/h/960/format/webp/ignore-error/1)
+
+拉伸：
+
+![](https://user-gold-cdn.xitu.io/2019/2/18/168ffc7b89f6484a?imageView2/0/w/1280/h/960/format/webp/ignore-error/1)
+
+## 画文字 - drawParagraph(Paragraph paragraph, Offset offset)
+
+> 代码注释的很清楚，这里循环画了5段文字
+
+```dart
+for (int i = 0; i<5 ;i++){
+  // 新建一个段落建造器，然后将文字基本信息填入;
+  ParagraphBuilder pb = ParagraphBuilder(ParagraphStyle(
+    textAlign: TextAlign.left,
+    fontWeight: FontWeight.w300,
+    fontStyle: FontStyle.normal,
+    fontSize: 15.0+i,
+  ));
+  pb.pushStyle(ui.TextStyle(color: Colors.black87));
+  pb.addText('Flutter一统移动端');
+  // 设置文本的宽度约束
+  ParagraphConstraints pc = ParagraphConstraints(width: 300);
+  // 这里需要先layout,将宽度约束填入，否则无法绘制
+  Paragraph paragraph = pb.build()..layout(pc);
+  // 文字左上角起始点
+  Offset offset = Offset(50, 50+i*40.0);
+  canvas.drawParagraph(paragraph, offset);
+}
+```
+
+![](https://user-gold-cdn.xitu.io/2019/2/18/168ffeb7fa7fc668?imageView2/0/w/1280/h/960/format/webp/ignore-error/1)
+
+
+> Canvas及paint的使用基础部分大概就是这样了
+
+
+
+![](https://user-gold-cdn.xitu.io/2019/2/18/168fff35731b20d2?imageView2/0/w/1280/h/960/format/webp/ignore-error/1)
+
+
+
+
+
+
+
+
+
