@@ -1,3 +1,32 @@
+> 有两个类做这件事情:
+
+* **`CustomPaint`** :会在绘制阶段提供一个 Canvas 画布
+* **`CustomPainter`** : 具体的画笔, 可配置画笔的颜色,路径等
+
+# CustomPaint
+
+```dart
+CustomPaint(
+  painter: Sky(),
+  child: Center(
+    child: Text(
+      'Once upon a time...',
+      style: const TextStyle(
+        fontSize: 40.0,
+        fontWeight: FontWeight.w900,
+        color: Color(0xFFFFFFFF),
+      ),
+    ),
+  ),
+)
+```
+
+> 当在绘制阶段时, CustomPaint 首先会调用 painter 在画布上进行绘制, 然后再绘制它的 child 控件, child 绘制完成之后会调用 foregroundPainter 进行绘制. 画布的坐标系和 CustomPaint 的坐标系匹配. CustomPaint 有个 Size 属性标识将绘制多大的区域, 绘制时这个 Size 属性将会传递到 CustomPainter 的 paint 方法中, 具体的绘制就在paint 方法中进行, void paint(Canvas canvas, Size size); 的方法签名中的两个参数:
+
+* canvas: 用于绘制的画布, 注意: 该画布是应用所有控件都在使用的, 所以通过这个画布其实是可以绘制充满屏幕的内容的
+* size: 表示应该绘制的区域大小, 每次绘制都应该限制在这个区域内, 否则可能会覆盖了其他控件的绘制结果
+
+
 # CustomPainter
 
 > Flutter 中实现绘制的主要是CustomPainter类、
@@ -12,7 +41,7 @@ class MyPainter extends CustomPainter{
 
   @override
   bool shouldRepaint(CustomPainter oldDelegate) {
-    return null;
+    return true;
   }
 }
 ```
@@ -45,11 +74,11 @@ void paint(Canvas canvas, Size size) {
 
 ![](https://user-gold-cdn.xitu.io/2019/2/16/168f52d675e9a5ce?imageView2/0/w/1280/h/960/format/webp/ignore-error/1)
 
-# Canvas和Paint基础
+# Canvas（画布）
 
 > Canvas.drawXXX() 系列方法和 Paint 的基础掌握了，就能够进行简单的绘制需求。
 
-1. Canvas 类下的所有 draw- 开头的方法，例如 drawCircle() drawArc()
+> Canvas 类下的所有 draw- 开头的方法，例如 drawCircle() drawArc()
 
 |方法|	功能|
 |:--:|:--:|
@@ -60,7 +89,7 @@ void paint(Canvas canvas, Size size) {
 |drawPoints()|	画点|
 |drawArc()	|画圆弧|
 
-2. Paint 的初始化
+# Paint (画笔)
 
 |属性名|	类型	|参考值|	功能|
 |:--|:--|:--|:--|
@@ -282,7 +311,7 @@ canvas.drawArc(new Rect.fromLTWH(50, 50, 100, 50), 100.0* (pi / 180.0), 90 * (pi
 ![](https://user-gold-cdn.xitu.io/2019/2/17/168fad2bdc6467ab?imageView2/0/w/1280/h/960/format/webp/ignore-error/1)
 
 |主要方法|	功能|
-|||
+|:--|:--|
 moveTo|	将路径起始点移动到指定的位置
 lineTo|	从当前位置连接到指定点
 arcTo	|曲线
