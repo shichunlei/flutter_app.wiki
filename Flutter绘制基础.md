@@ -130,6 +130,16 @@ canvas.drawRect(new Rect.fromLTWH(120, 50, 50, 50),_paint);
 ![](https://user-gold-cdn.xitu.io/2019/2/16/168f5574d0cb2399?imageView2/0/w/1280/h/960/format/webp/ignore-error/1)
 
 
+
+> 这里涉及了Rect的创建的方式：
+
+> Rect的创建方式是多样的。包括：
+
+* fromPoints(Offset a ,offset b): 左上和右下角坐标来确定内切矩形的大小和位置。
+* fromCircle({Offset center,double radius}):圆形的中心点坐标和半径确定外切矩形的大小和位置
+* fromLTRB(left,top,right,bottom): 使用矩形的上下左右的X、Y边界值来确定矩形的大小和位置
+* fromLTWH(left,top,width,height): 使用矩形的左上角的x、y坐标及矩形的宽高来确定矩形的大小和位置
+
 ## 画点 - drawPoints(PointMode pointMode, List points, Paint paint) 
 
 
@@ -185,20 +195,7 @@ _paint.style = PaintingStyle.stroke;
 canvas.drawOval(Rect.fromLTWH(170, 50, 100, 50), _paint);
 ```
 
-> 这里涉及了Rect的创建的方式：
-
-> Rect的创建方式是多样的。包括：
-
-* fromPoints(Offset a ,offset b): 左上和右下角坐标来确定内切矩形的大小和位置。
-* fromCircle({Offset center,double radius}):圆形的中心点坐标和半径确定外切矩形的大小和位置
-* fromLTRB(left,top,right,bottom): 使用矩形的上下左右的X、Y边界值来确定矩形的大小和位置
-* fromLTWH(left,top,width,height): 使用矩形的左上角的x、y坐标及矩形的宽高来确定矩形的大小和位置
-
-
-
 ![](https://user-gold-cdn.xitu.io/2019/2/16/168f59883925e2ba?imageView2/0/w/1280/h/960/format/webp/ignore-error/1)
-
-
 
 
 ## 画一条直线 - drawLine(Offset p1, Offset p2, Paint paint) 
@@ -284,6 +281,13 @@ canvas.drawArc(new Rect.fromLTWH(50, 50, 100, 50), 100.0* (pi / 180.0), 90 * (pi
 
 ![](https://user-gold-cdn.xitu.io/2019/2/17/168fad2bdc6467ab?imageView2/0/w/1280/h/960/format/webp/ignore-error/1)
 
+|主要方法|	功能|
+|||
+moveTo|	将路径起始点移动到指定的位置
+lineTo|	从当前位置连接到指定点
+arcTo	|曲线
+conicTo	|贝济埃曲线
+close	|关闭路径，连接路径的起始点
 
 #### Path 主要有方法如下：
 
